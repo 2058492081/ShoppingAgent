@@ -4,6 +4,7 @@ from typing import Union, List, Dict
 from langchain.prompts import PromptTemplate
 from langchain_core.runnables import RunnablePassthrough
 from langchain_openai import ChatOpenAI
+from langchain.tools import tool
 
 from shoppingagent.config import KIMI_API_KEY, DATA_PRODUCT_PATH, MAX_RETRIES
 
@@ -87,7 +88,7 @@ class ProductDataLoader:
         columns = [col[0] for col in cursor.description]
         return [dict(zip(columns, row)) for row in cursor.fetchall()]
 
-
+@tool
 def product_search_tool(input: str) -> Union[List[Dict], str]:
     """
     使用SQLite搜索产品相关信息并返回相关数据。

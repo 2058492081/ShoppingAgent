@@ -68,16 +68,16 @@ class VectorStoreManager:
         return VectorStoreManager(data_path, store_uri, collection_name, embeddings)
 
 
-
+@tool
 def policy_search_tool(query: str) -> List[str]:
     """
-    Search for information related to company policies.
+    在向量数据库中搜索公司运营策略的相关信息。
 
     Args:
-        query (str): The search query to find information.
+        query (str): 用于搜索信息的查询字符串。
 
     Returns:
-        List[str]: The search results as a list of text strings.
+        List[str]: 搜索结果，包含相关的文本字符串列表。
     """
     vector_store_manager = VectorStoreManager.create(
         DATA_TEXT_PATH,
