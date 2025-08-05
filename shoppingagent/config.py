@@ -34,3 +34,8 @@ EMBEDDINGS = HuggingFaceBgeEmbeddings(
     encode_kwargs=encode_kwargs,
     query_instruction="为文本生成向量表示用于文本检索"
 )
+
+# MCP server
+MCP_SERVERS = {
+    "time": {"command": "uvx", "args": ["mcp-server-time"]}
+}
